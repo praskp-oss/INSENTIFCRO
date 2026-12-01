@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -104,7 +104,7 @@
         <button
           type="button"
           id="btnResetHeader"
-          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
         >
           <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -114,7 +114,7 @@
         <button
           type="button"
           id="btnOpenCodeModal"
-          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
         >
           <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -124,7 +124,7 @@
         <button
           type="button"
           id="btnPrintPage"
-          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
         >
           <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
@@ -134,7 +134,7 @@
         <button
           type="button"
           id="btnCopySummaryTop"
-          class="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 sm:text-sm"
+          class="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 sm:text-sm"
         >
           <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -148,7 +148,7 @@
   <!-- Main Content Container -->
   <main class="print-container mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
     <!-- Status / Feedback Banner -->
-    <div id="statusBanner" class="mb-5 hidden rounded-xl border px-4 py-3 text-sm font-medium shadow-xs no-print" role="status" aria-live="polite"></div>
+    <div id="statusBanner" class="mb-5 hidden rounded-xl border px-4 py-3 text-sm font-medium shadow-sm no-print" role="status" aria-live="polite"></div>
 
     <!-- Printable Header -->
     <div class="mb-6 hidden rounded-2xl border border-slate-300 bg-white p-5 print:block">
@@ -165,7 +165,7 @@
     </div>
 
     <!-- Top Preset Scenarios Bar -->
-    <section aria-label="Preset Skenario Simulasi" class="mb-6 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs no-print sm:p-5">
+    <section aria-label="Preset Skenario Simulasi" class="mb-6 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm no-print sm:p-5">
       <div class="flex flex-col justify-between gap-3 md:flex-row md:items-center">
         <div>
           <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Preset Skenario Cepat</h2>
@@ -225,7 +225,7 @@
       <!-- LEFT COLUMN: Manual Inputs -->
       <div class="space-y-6 no-print lg:col-span-6">
         <!-- Card 1: Core Monthly Incentive Inputs -->
-        <section aria-labelledby="heading-insentif-utama" class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+        <section aria-labelledby="heading-insentif-utama" class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
           <div class="mb-5 flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
               <span class="inline-block rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-blue-700">
@@ -352,7 +352,7 @@
         </section>
 
         <!-- Card 2: Quality Bonus Inputs -->
-        <section aria-labelledby="heading-bonus-kualitas" class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+        <section aria-labelledby="heading-bonus-kualitas" class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
           <div class="mb-5 border-b border-slate-100 pb-4">
             <span class="inline-block rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-indigo-700">
               Bagian 2
@@ -476,15 +476,15 @@
 
           <!-- Mini KPI Row -->
           <div class="mt-5 grid grid-cols-1 gap-3 border-t border-white/15 pt-4 sm:grid-cols-3">
-            <div class="rounded-xl bg-white/10 p-3 backdrop-blur-xs">
+            <div class="rounded-xl bg-white/10 p-3 backdrop-blur-sm">
               <p class="text-[11px] font-medium text-blue-100">Insentif Operasional &amp; Hadir</p>
               <p id="kpiOperasional" class="mt-1 text-sm font-bold text-white sm:text-base">Rp 0,00</p>
             </div>
-            <div class="rounded-xl bg-white/10 p-3 backdrop-blur-xs">
+            <div class="rounded-xl bg-white/10 p-3 backdrop-blur-sm">
               <p class="text-[11px] font-medium text-blue-100">Total Komisi Penjualan</p>
               <p id="kpiKomisi" class="mt-1 text-sm font-bold text-white sm:text-base">Rp 0,00</p>
             </div>
-            <div class="rounded-xl bg-white/10 p-3 backdrop-blur-xs">
+            <div class="rounded-xl bg-white/10 p-3 backdrop-blur-sm">
               <p class="text-[11px] font-medium text-blue-100">Bonus Kualitas Cair</p>
               <p id="kpiBonusKualitas" class="mt-1 text-sm font-bold text-white sm:text-base">Rp 0,00</p>
             </div>
@@ -492,7 +492,7 @@
         </section>
 
         <!-- Detailed Monthly Incentive Breakdown -->
-        <section aria-labelledby="heading-rincian-bulanan" class="print-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+        <section aria-labelledby="heading-rincian-bulanan" class="print-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
           <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
             <div>
               <h2 id="heading-rincian-bulanan" class="text-base font-bold text-slate-900 sm:text-lg">
@@ -563,7 +563,7 @@
         </section>
 
         <!-- Detailed Quality Bonus Calculation Panel -->
-        <section aria-labelledby="heading-rincian-kualitas" class="print-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+        <section aria-labelledby="heading-rincian-kualitas" class="print-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div>
               <h2 id="heading-rincian-kualitas" class="text-base font-bold text-slate-900 sm:text-lg">
@@ -619,7 +619,7 @@
         </section>
 
         <!-- Action Bar -->
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-sm no-print">
           <p class="text-xs text-slate-500">
             Data otomatis tersimpan di browser (<code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-700">localStorage</code>).
           </p>
@@ -627,7 +627,7 @@
             <button
               type="button"
               id="btnCopySourceCodeQuick"
-              class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
             >
               <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
@@ -637,7 +637,7 @@
             <button
               type="button"
               id="btnCopySummaryBottom"
-              class="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+              class="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
             >
               <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
@@ -648,7 +648,7 @@
         </div>
 
         <!-- Rules & GitHub + Vercel Deployment Guide -->
-        <section aria-labelledby="heading-panduan-deploy" class="print-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+        <section aria-labelledby="heading-panduan-deploy" class="print-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
           <div class="mb-3 border-b border-slate-100 pb-3">
             <h2 id="heading-panduan-deploy" class="text-base font-bold text-slate-900 sm:text-lg">
               Catatan Aturan &amp; Panduan Deploy GitHub + Vercel
@@ -689,7 +689,7 @@
   <!-- Source Code Viewer Modal -->
   <div
     id="codeModal"
-    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 p-4 backdrop-blur-xs no-print"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 p-4 backdrop-blur-sm no-print"
     role="dialog"
     aria-modal="true"
     aria-labelledby="codeModalTitle"
@@ -912,29 +912,7 @@
         var cleaned = str.replace(/[^0-9.,]/g, '');
         if (!cleaned) return '';
 
-        var hasComma = cleaned.indexOf(',') > -1;
-        var hasDot = cleaned.indexOf('.') > -1;
-        var sepIndex = -1;
-
-        if (hasComma && hasDot) {
-          sepIndex = Math.max(cleaned.lastIndexOf(','), cleaned.lastIndexOf('.'));
-        } else if (hasComma) {
-          sepIndex = cleaned.lastIndexOf(',');
-        } else if (hasDot) {
-          var dotParts = cleaned.split('.');
-          var looksLikeThousands =
-            dotParts.length > 1 &&
-            dotParts.slice(1).every(function (seg, idx) {
-              return seg.length === 3 || (idx === dotParts.length - 1 && seg.length < 3 && dotParts.length > 2);
-            });
-          if (!looksLikeThousands) {
-            sepIndex = cleaned.lastIndexOf('.');
-          } else {
-            // Pure dot-grouped integer while typing
-            var intDigits = dotParts.join('').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
-            return intDigits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-          }
-        }
+        var sepIndex = cleaned.indexOf(',') > -1 ? cleaned.indexOf(',') : cleaned.indexOf('.');
 
         if (sepIndex > -1) {
           var intPartRaw = cleaned.slice(0, sepIndex).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
@@ -947,35 +925,112 @@
         return onlyInt.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
       }
 
-      function countDigitsBeforeCaret(str, caretPos) {
+      function countCharsBeforeCaret(str, caretPos, keepRe) {
         var slice = String(str || '').slice(0, Math.max(0, caretPos));
-        var match = slice.match(/[0-9,]/g);
-        return match ? match.length : 0;
+        var n = 0;
+        for (var k = 0; k < slice.length; k++) {
+          if (keepRe.test(slice.charAt(k))) n++;
+        }
+        return n;
       }
 
-      function setCaretByDigitCount(inputEl, digitOrCommaCount) {
+      function setCaretByCharCount(inputEl, count, keepRe) {
         if (!inputEl || typeof inputEl.setSelectionRange !== 'function') return;
         var val = String(inputEl.value || '');
-        if (digitOrCommaCount <= 0) {
-          inputEl.setSelectionRange(0, 0);
-          return;
-        }
-        var seen = 0;
         var pos = val.length;
-        for (var i = 0; i < val.length; i++) {
-          if (/[0-9,]/.test(val.charAt(i))) {
-            seen++;
-            if (seen >= digitOrCommaCount) {
-              pos = i + 1;
-              break;
+        if (count <= 0) {
+          pos = 0;
+        } else {
+          var seen = 0;
+          for (var k = 0; k < val.length; k++) {
+            if (keepRe.test(val.charAt(k))) {
+              seen++;
+              if (seen >= count) {
+                pos = k + 1;
+                break;
+              }
             }
           }
         }
         try {
           inputEl.setSelectionRange(pos, pos);
         } catch (err) {
-          // Ignore if input is not focused
+          // Ignore if input is not focused / not supported
         }
+      }
+
+      /* ---------- Indonesian number formatting (1.234.567,89) ---------- */
+      function formatDecimalID(value, decimals) {
+        var dec = typeof decimals === 'number' && isFinite(decimals) ? Math.max(0, Math.floor(decimals)) : 2;
+        var n = Number(value);
+        if (!isFinite(n)) n = 0;
+        var fixed = Math.abs(n).toFixed(dec);
+        var neg = n < 0 && /[1-9]/.test(fixed);
+        var parts = fixed.split('.');
+        var intPart = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        return (neg ? '-' : '') + intPart + (parts.length > 1 ? ',' + parts[1] : '');
+      }
+
+      function formatIDR(value, decimals) {
+        var n = Number(value);
+        if (!isFinite(n)) n = 0;
+        var body = formatDecimalID(Math.abs(n), typeof decimals === 'number' ? decimals : 2);
+        var neg = n < 0 && /[1-9]/.test(body);
+        return (neg ? '-' : '') + 'Rp ' + body;
+      }
+
+      function formatPercentID(value, decimals) {
+        return formatDecimalID(value, decimals) + '%';
+      }
+
+      /* ---------- State validation & persistence ---------- */
+      var LIMITS = {
+        hariHadir: 31,
+        applyLimit: 10000,
+        approveLimit: 100000,
+        uang: 1e12,
+        sukuBungaBulan: 100,
+        rataCicilan12Bln: 12,
+      };
+
+      function sanitizeState(raw) {
+        var src = raw && typeof raw === 'object' ? raw : {};
+        function num(key, max) {
+          return clamp(parseNonNegNumber(src[key], 0), 0, max);
+        }
+        return {
+          hariHadir: num('hariHadir', LIMITS.hariHadir),
+          applyLimit: num('applyLimit', LIMITS.applyLimit),
+          approveLimit: num('approveLimit', LIMITS.approveLimit),
+          penjualanNew: num('penjualanNew', LIMITS.uang),
+          penjualanRO: num('penjualanRO', LIMITS.uang),
+          catatan: typeof src.catatan === 'string' ? src.catatan.slice(0, 300) : '',
+          pembayaranLancar: num('pembayaranLancar', LIMITS.uang),
+          pembayaranTunggak: num('pembayaranTunggak', LIMITS.uang),
+          sukuBungaBulan: num('sukuBungaBulan', LIMITS.sukuBungaBulan),
+          rataCicilan12Bln: num('rataCicilan12Bln', LIMITS.rataCicilan12Bln),
+        };
+      }
+
+      function loadStateFromStorage() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              var merged = {};
+              for (var key in DEFAULT_STATE) {
+                if (Object.prototype.hasOwnProperty.call(DEFAULT_STATE, key)) {
+                  merged[key] = Object.prototype.hasOwnProperty.call(parsed, key) ? parsed[key] : DEFAULT_STATE[key];
+                }
+              }
+              return sanitizeState(merged);
+            }
+          }
+        } catch (err) {
+          // Corrupt JSON or storage blocked: fall back to defaults
+        }
+        return sanitizeState(DEFAULT_STATE);
       }
 
       function saveStateToStorage(state) {
@@ -1230,7 +1285,7 @@
             info: 'border-blue-200 bg-blue-50 text-blue-900',
           };
           els.statusBanner.className =
-            'mb-5 rounded-xl border px-4 py-3 text-sm font-medium shadow-xs no-print ' +
+            'mb-5 rounded-xl border px-4 py-3 text-sm font-medium shadow-sm no-print ' +
             (toneClasses[tone] || toneClasses.info);
           els.statusBanner.textContent = message;
           els.statusBanner.classList.remove('hidden');
@@ -1254,37 +1309,58 @@
           if (els.inputSukuBungaBulan) els.inputSukuBungaBulan.value = formatDotDecimalInput(s.sukuBungaBulan, 4);
           if (els.inputRataCicilan12Bln) els.inputRataCicilan12Bln.value = formatDotDecimalInput(s.rataCicilan12Bln, 2);
         }
-        function getFullSourceHtml() {
-          return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        function getFullSourceHtml(callback) {
+          function fromDom() {
+            // Fallback (e.g. file://): clone DOM and drop the <style> injected by Tailwind CDN
+            var clone = document.documentElement.cloneNode(true);
+            var styles = clone.querySelectorAll('style');
+            for (var k = 1; k < styles.length; k++) {
+              styles[k].parentNode.removeChild(styles[k]);
+            }
+            callback('<!DOCTYPE html>\n' + clone.outerHTML);
+          }
+          if (window.fetch && /^https?:$/.test(window.location.protocol)) {
+            window
+              .fetch(window.location.href.split('#')[0], { cache: 'no-store' })
+              .then(function (res) {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.text();
+              })
+              .then(callback)
+              .catch(fromDom);
+          } else {
+            fromDom();
+          }
         }
 
         function handleCopySourceCodeDirect() {
-          var codeText = getFullSourceHtml();
-          if (els.sourceCodeDisplay) {
-            els.sourceCodeDisplay.textContent = codeText;
-          }
-          copyTextToClipboard(
-            codeText,
-            function () {
-              if (els.copySourceLabel) {
-                els.copySourceLabel.textContent = 'Tersalin!';
+          getFullSourceHtml(function (codeText) {
+            copyTextToClipboard(
+              codeText,
+              function () {
+                if (els.copySourceLabel) {
+                  els.copySourceLabel.textContent = 'Tersalin!';
+                }
+                showBanner('Kode lengkap index.html berhasil disalin ke clipboard.', 'success');
+              },
+              function () {
+                showBanner('Gagal menyalin kode HTML secara otomatis.', 'warning');
               }
-              showBanner('Kode lengkap index.html berhasil disalin ke clipboard.', 'success');
-            },
-            function () {
-              showBanner('Gagal menyalin kode HTML secara otomatis.', 'warning');
-            }
-          );
+            );
+          });
         }
 
         function openCodeModal() {
           if (!els.codeModal || !els.sourceCodeDisplay) return;
-          els.sourceCodeDisplay.textContent = getFullSourceHtml();
+          els.sourceCodeDisplay.textContent = 'Memuat kode...';
           if (els.copySourceLabel) {
             els.copySourceLabel.textContent = 'Salin Kode HTML';
           }
           els.codeModal.classList.remove('hidden');
           els.codeModal.classList.add('flex');
+          getFullSourceHtml(function (codeText) {
+            els.sourceCodeDisplay.textContent = codeText;
+          });
         }
 
         function closeCodeModal() {
@@ -1293,65 +1369,62 @@
           els.codeModal.classList.remove('flex');
         }
 
-        // Bind dot-formatted integer inputs with caret preservation
-        var integerInputs = [
-          els.inputHariHadir,
-          els.inputApplyLimit,
-          els.inputApproveLimit,
-          els.inputPenjualanNew,
-          els.inputPenjualanRO,
-          els.inputPembayaranLancar,
-          els.inputPembayaranTunggak,
-        ];
-
-        for (var i = 0; i < integerInputs.length; i++) {
-          (function (inp) {
-            if (!inp) return;
-            inp.addEventListener('input', function () {
-              var prevCaret = typeof inp.selectionStart === 'number' ? inp.selectionStart : inp.value.length;
-              var markersBefore = countDigitsBeforeCaret(inp.value, prevCaret);
-              var formatted = formatLiveIntegerWhileTyping(inp.value);
-              if (inp.value !== formatted) {
-                inp.value = formatted;
-                setCaretByDigitCount(inp, markersBefore);
-              }
-              handleInputChange();
-            });
-            inp.addEventListener('blur', function () {
-              var parsed = parseNonNegNumber(inp.value, 0);
-              inp.value = formatDotIntegerInput(parsed);
-              handleInputChange();
-            });
-          })(integerInputs[i]);
+        function readStateFromInputs() {
+          function val(el) {
+            return el ? parseNonNegNumber(el.value, 0) : 0;
+          }
+          return sanitizeState({
+            hariHadir: val(els.inputHariHadir),
+            applyLimit: val(els.inputApplyLimit),
+            approveLimit: val(els.inputApproveLimit),
+            penjualanNew: val(els.inputPenjualanNew),
+            penjualanRO: val(els.inputPenjualanRO),
+            catatan: els.inputCatatan ? els.inputCatatan.value : '',
+            pembayaranLancar: val(els.inputPembayaranLancar),
+            pembayaranTunggak: val(els.inputPembayaranTunggak),
+            sukuBungaBulan: val(els.inputSukuBungaBulan),
+            rataCicilan12Bln: val(els.inputRataCicilan12Bln),
+          });
         }
 
-        // Bind dot-formatted decimal inputs (interest rate & average monthly installments)
-        var decimalInputConfigs = [
-          { el: els.inputSukuBungaBulan, maxDec: 4 },
-          { el: els.inputRataCicilan12Bln, maxDec: 2 },
-        ];
+        var DIGITS_RE = /[0-9]/;
+        var DIGITS_COMMA_RE = /[0-9,]/;
+        var DIGITS_COMMA_DOT_RE = /[0-9,.]/;
 
-        for (var d = 0; d < decimalInputConfigs.length; d++) {
-          (function (cfg) {
-            var inp = cfg.el;
-            if (!inp) return;
-            inp.addEventListener('input', function () {
-              var prevCaret = typeof inp.selectionStart === 'number' ? inp.selectionStart : inp.value.length;
-              var markersBefore = countDigitsBeforeCaret(inp.value, prevCaret);
-              var formatted = formatLiveDecimalWhileTyping(inp.value, cfg.maxDec);
-              if (inp.value !== formatted) {
-                inp.value = formatted;
-                setCaretByDigitCount(inp, markersBefore);
-              }
-              handleInputChange();
-            });
-            inp.addEventListener('blur', function () {
-              var parsed = parseNonNegNumber(inp.value, 0);
-              inp.value = formatDotDecimalInput(parsed, cfg.maxDec);
-              handleInputChange();
-            });
-          })(decimalInputConfigs[d]);
+        function bindFormattedInput(el, key, isDecimal, maxDec, label) {
+          if (!el) return;
+          el.addEventListener('input', function () {
+            var caret = typeof el.selectionStart === 'number' ? el.selectionStart : el.value.length;
+            var before = countCharsBeforeCaret(el.value, caret, isDecimal ? DIGITS_COMMA_DOT_RE : DIGITS_RE);
+            var formatted = isDecimal
+              ? formatLiveDecimalWhileTyping(el.value, maxDec)
+              : formatLiveIntegerWhileTyping(el.value);
+            if (el.value !== formatted) {
+              el.value = formatted;
+              setCaretByCharCount(el, before, isDecimal ? DIGITS_COMMA_RE : DIGITS_RE);
+            }
+            handleInputChange();
+          });
+          el.addEventListener('blur', function () {
+            var typed = parseNonNegNumber(el.value, 0);
+            handleInputChange();
+            var finalVal = currentState[key];
+            el.value = isDecimal ? formatDotDecimalInput(finalVal, maxDec) : formatDotIntegerInput(finalVal);
+            if (typed > finalVal) {
+              showBanner(label + ' dibatasi maksimal ' + formatDecimalID(LIMITS[key] || LIMITS.uang, 0) + '.', 'warning');
+            }
+          });
         }
+
+        bindFormattedInput(els.inputHariHadir, 'hariHadir', false, 0, 'Hari Hadir');
+        bindFormattedInput(els.inputApplyLimit, 'applyLimit', false, 0, 'Total Apply Limit');
+        bindFormattedInput(els.inputApproveLimit, 'approveLimit', false, 0, 'Total Approve Limit');
+        bindFormattedInput(els.inputPenjualanNew, 'penjualanNew', false, 0, 'Penjualan New Customer');
+        bindFormattedInput(els.inputPenjualanRO, 'penjualanRO', false, 0, 'Penjualan Customer RO');
+        bindFormattedInput(els.inputPembayaranLancar, 'pembayaranLancar', false, 0, 'Pembayaran Lancar');
+        bindFormattedInput(els.inputPembayaranTunggak, 'pembayaranTunggak', false, 0, 'Pembayaran Tertunggak');
+        bindFormattedInput(els.inputSukuBungaBulan, 'sukuBungaBulan', true, 4, 'Suku Bunga / Bulan (%)');
+        bindFormattedInput(els.inputRataCicilan12Bln, 'rataCicilan12Bln', true, 2, 'Rata-rata Cicilan');
 
         if (els.inputCatatan) {
           els.inputCatatan.addEventListener('input', handleInputChange);
@@ -1635,49 +1708,6 @@
           );
         }
 
-        function openCodeModal() {
-          if (!els.codeModal || !els.sourceCodeDisplay) return;
-          var docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-          els.sourceCodeDisplay.textContent = docHtml;
-          if (els.copySourceLabel) {
-            els.copySourceLabel.textContent = 'Salin Kode HTML';
-          }
-          els.codeModal.classList.remove('hidden');
-          els.codeModal.classList.add('flex');
-        }
-
-        function closeCodeModal() {
-          if (!els.codeModal) return;
-          els.codeModal.classList.add('hidden');
-          els.codeModal.classList.remove('flex');
-        }
-
-        // Bind input listeners
-        var numericInputs = [
-          els.inputHariHadir,
-          els.inputApplyLimit,
-          els.inputApproveLimit,
-          els.inputPenjualanNew,
-          els.inputPenjualanRO,
-          els.inputPembayaranLancar,
-          els.inputPembayaranTunggak,
-          els.inputSukuBungaBulan,
-          els.inputRataCicilan12Bln,
-        ];
-
-        for (var i = 0; i < numericInputs.length; i++) {
-          var inp = numericInputs[i];
-          if (inp) {
-            inp.addEventListener('input', handleInputChange);
-            inp.addEventListener('change', handleInputChange);
-          }
-        }
-
-        if (els.inputCatatan) {
-          els.inputCatatan.addEventListener('input', handleInputChange);
-          els.inputCatatan.addEventListener('change', handleInputChange);
-        }
-
         // Bind preset buttons
         var presetButtons = document.querySelectorAll('[data-preset]');
         for (var j = 0; j < presetButtons.length; j++) {
@@ -1718,22 +1748,7 @@
           });
         }
         if (els.btnCopySourceCode) {
-          els.btnCopySourceCode.addEventListener('click', function () {
-            var codeText = els.sourceCodeDisplay ? els.sourceCodeDisplay.textContent : '';
-            if (!codeText) return;
-            copyTextToClipboard(
-              codeText,
-              function () {
-                if (els.copySourceLabel) {
-                  els.copySourceLabel.textContent = 'Tersalin!';
-                }
-                showBanner('Kode lengkap index.html berhasil disalin ke clipboard.', 'success');
-              },
-              function () {
-                showBanner('Gagal menyalin kode HTML secara otomatis.', 'warning');
-              }
-            );
-          });
+          els.btnCopySourceCode.addEventListener('click', handleCopySourceCodeDirect);
         }
 
         document.addEventListener('keydown', function (evt) {
