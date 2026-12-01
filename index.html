@@ -1,0 +1,1752 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Sistem Insentif &amp; Bonus Kualitas - Kredit Plus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar for source code viewer */
+    .code-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    .code-scroll::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* Clean print stylesheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+      .print-grid {
+        display: block !important;
+      }
+      .print-grid > div {
+        margin-bottom: 16px !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/90 bg-white/95 backdrop-blur-sm no-print">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div class="flex items-center gap-3.5">
+        <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-700 to-indigo-800 text-white shadow-sm">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-slate-900 sm:text-xl">
+              Simulasi Sistem Insentif &amp; Bonus Kualitas
+            </h1>
+            <span class="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 ring-1 ring-inset ring-blue-200">
+              Kredit Plus
+            </span>
+          </div>
+          <p class="mt-0.5 text-xs text-slate-500 sm:text-sm">
+            Kalkulator simulasi manual insentif bulanan, komisi penjualan, dan bonus kualitas CRO &bull; Siap GitHub &amp; Vercel
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="btnResetHeader"
+          class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span>Reset Simulasi</span>
+        </button>
+        <button
+          type="button"
+          id="btnOpenCodeModal"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+          </svg>
+          <span>Lihat Kode index.html</span>
+        </button>
+        <button
+          type="button"
+          id="btnPrintPage"
+          class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Cetak Laporan</span>
+        </button>
+        <button
+          type="button"
+          id="btnCopySummaryTop"
+          class="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 sm:text-sm"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Salin Ringkasan</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="print-container mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+    <!-- Status / Feedback Banner -->
+    <div id="statusBanner" class="mb-5 hidden rounded-xl border px-4 py-3 text-sm font-medium shadow-xs no-print" role="status" aria-live="polite"></div>
+
+    <!-- Printable Header -->
+    <div class="mb-6 hidden rounded-2xl border border-slate-300 bg-white p-5 print:block">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Laporan Simulasi Insentif &amp; Bonus Kualitas — Kredit Plus</h2>
+          <p class="text-xs text-slate-500">Dokumen simulasi perhitungan insentif bulanan &amp; bonus kualitas CRO</p>
+        </div>
+        <span class="text-xs font-semibold text-slate-600" id="printTimestamp"></span>
+      </div>
+      <p class="mt-3 text-xs text-slate-700">
+        <span class="font-semibold">Keterangan:</span> <span id="printNotes">-</span>
+      </p>
+    </div>
+
+    <!-- Top Preset Scenarios Bar -->
+    <section aria-label="Preset Skenario Simulasi" class="mb-6 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs no-print sm:p-5">
+      <div class="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+        <div>
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Preset Skenario Cepat</h2>
+          <p class="mt-0.5 text-xs text-slate-600 sm:text-sm">
+            Pilih skenario simulasi untuk menguji tarif kehadiran, kuota Approve Limit, penalti tunggakan &times;3, dan batas minimal pencairan Rp 100.000,00.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-preset="target_40_tercapai"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+          >
+            <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+            Target 40+ Tercapai
+          </button>
+          <button
+            type="button"
+            data-preset="bawah_target_40"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-800 transition hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-500"
+          >
+            <span class="h-2 w-2 rounded-full bg-sky-600"></span>
+            Di Bawah Target 40
+          </button>
+          <button
+            type="button"
+            data-preset="tunggakan_menggerus"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-800 transition hover:bg-rose-100 focus:outline-none focus:ring-2 focus:ring-rose-500"
+          >
+            <span class="h-2 w-2 rounded-full bg-rose-600"></span>
+            Tunggakan Menggerus Bonus
+          </button>
+          <button
+            type="button"
+            data-preset="bonus_cair_100rb"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-900 transition hover:bg-amber-100 focus:outline-none focus:ring-2 focus:ring-amber-500"
+          >
+            <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+            Bonus Cair &ge; 100rb
+          </button>
+          <button
+            type="button"
+            data-preset="reset"
+            class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400"
+          >
+            <svg class="h-3.5 w-3.5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Responsive Grid -->
+    <div class="print-grid grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+      <!-- LEFT COLUMN: Manual Inputs -->
+      <div class="space-y-6 no-print lg:col-span-6">
+        <!-- Card 1: Core Monthly Incentive Inputs -->
+        <section aria-labelledby="heading-insentif-utama" class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+          <div class="mb-5 flex items-start justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="inline-block rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                Bagian 1
+              </span>
+              <h2 id="heading-insentif-utama" class="mt-1 text-base font-bold text-slate-900 sm:text-lg">
+                Input Insentif &amp; Komisi Bulanan
+              </h2>
+              <p class="mt-0.5 text-xs text-slate-500">
+                Masukkan angka simulasi secara langsung. Perubahan langsung memperbarui perhitungan.
+              </p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <!-- 1. Hari Hadir -->
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="inputHariHadir" class="block text-sm font-semibold text-slate-800">
+                  1. Hari Hadir (hari)
+                </label>
+                <span class="text-xs font-medium text-slate-500">Rp 20.000,00 / Rp 80.000,00</span>
+              </div>
+              <input
+                type="text"
+                inputmode="numeric"
+                id="inputHariHadir"
+                value="22"
+                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+              <p id="previewHariHadir" class="mt-1 text-xs text-slate-500">
+                Nilai terformat: <strong class="text-slate-700">22,00 hari</strong> &bull; Rp 20.000,00/hari; otomatis menjadi <strong class="text-slate-700">Rp 80.000,00/hari</strong> jika Total Apply Limit &ge; 40,00.
+              </p>
+            </div>
+
+            <!-- 2. Total Apply Limit -->
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="inputApplyLimit" class="block text-sm font-semibold text-slate-800">
+                  2. Total Apply Limit (bulan ini)
+                </label>
+                <span class="text-xs font-medium text-blue-700">Rp 20.000,00 / Apply &bull; Target &ge; 40,00</span>
+              </div>
+              <input
+                type="text"
+                inputmode="numeric"
+                id="inputApplyLimit"
+                value="42"
+                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+              <p id="previewApplyLimit" class="mt-1 text-xs text-slate-500">
+                Nilai terformat: <strong class="text-slate-700">42,00 Apply</strong> &bull; Setiap Apply Limit bernilai Rp 20.000,00.
+              </p>
+            </div>
+
+            <!-- 3. Total Approve Limit -->
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="inputApproveLimit" class="block text-sm font-semibold text-slate-800">
+                  3. Total Approve Limit (bulan ini)
+                </label>
+                <span class="text-xs font-medium text-slate-500">Rp 20.000,00 / Approve &bull; Maks 5,00/hari hadir</span>
+              </div>
+              <input
+                type="text"
+                inputmode="numeric"
+                id="inputApproveLimit"
+                value="95"
+                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+              <p id="previewApproveLimit" class="mt-1 text-xs text-slate-500">
+                Nilai terformat: <strong class="text-slate-700">95,00 Approve</strong> &bull; Batas kuota terbayar = Hari Hadir &times; 5,00.
+              </p>
+            </div>
+
+            <!-- 4 & 5. Penjualan New Customer & RO -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="inputPenjualanNew" class="block text-sm font-semibold text-slate-800">
+                  4. Penjualan New Customer (Rp)
+                </label>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  id="inputPenjualanNew"
+                  value="45.000.000"
+                  class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                />
+                <p id="previewPenjualanNew" class="mt-1 text-xs text-slate-500">
+                  <strong class="text-slate-700">Rp 45.000.000,00</strong> &bull; Komisi <strong class="text-slate-700">2,00%</strong>.
+                </p>
+              </div>
+
+              <div>
+                <label for="inputPenjualanRO" class="block text-sm font-semibold text-slate-800">
+                  5. Penjualan Customer RO (Rp)
+                </label>
+                <input
+                  type="text"
+                  inputmode="numeric"
+                  id="inputPenjualanRO"
+                  value="30.000.000"
+                  class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                />
+                <p id="previewPenjualanRO" class="mt-1 text-xs text-slate-500">
+                  <strong class="text-slate-700">Rp 30.000.000,00</strong> &bull; Komisi <strong class="text-slate-700">1,50%</strong>.
+                </p>
+              </div>
+            </div>
+
+            <!-- 6. Keterangan / Catatan -->
+            <div>
+              <label for="inputCatatan" class="block text-sm font-semibold text-slate-800">
+                6. Keterangan Simulasi
+              </label>
+              <input
+                type="text"
+                id="inputCatatan"
+                placeholder="Contoh: Simulasi cabang/wilayah, target pencapaian akhir bulan, atau catatan evaluasi..."
+                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-800 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- Card 2: Quality Bonus Inputs -->
+        <section aria-labelledby="heading-bonus-kualitas" class="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+          <div class="mb-5 border-b border-slate-100 pb-4">
+            <span class="inline-block rounded-md bg-indigo-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-indigo-700">
+              Bagian 2
+            </span>
+            <h2 id="heading-bonus-kualitas" class="mt-1 text-base font-bold text-slate-900 sm:text-lg">
+              Simulasi Bonus Kualitas
+            </h2>
+            <p class="mt-0.5 text-xs text-slate-500">
+              Formula: <span class="font-mono text-[11px] text-slate-700">(Pembayaran Lancar &minus; Tunggakan &times; 3) &times; Bunga/Bulan &times; Rasio Tenor &times; 50%</span>
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Pembayaran Lancar -->
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="inputPembayaranLancar" class="block text-sm font-semibold text-slate-800">
+                  Pembayaran Lancar (Rp)
+                </label>
+                <span class="text-xs font-medium text-emerald-700">Tepat waktu sebelum jatuh tempo</span>
+              </div>
+              <input
+                type="text"
+                inputmode="numeric"
+                id="inputPembayaranLancar"
+                value="120.000.000"
+                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+              <p id="previewPembayaranLancar" class="mt-1 text-xs text-slate-500">
+                Nominal: <strong class="text-slate-700">Rp 120.000.000,00</strong>
+              </p>
+            </div>
+
+            <!-- Pembayaran Tertunggak -->
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <label for="inputPembayaranTunggak" class="block text-sm font-semibold text-slate-800">
+                  Pembayaran Tertunggak (Rp)
+                </label>
+                <span class="text-xs font-medium text-rose-700">Penalti pengali &times;3,00</span>
+              </div>
+              <input
+                type="text"
+                inputmode="numeric"
+                id="inputPembayaranTunggak"
+                value="5.000.000"
+                class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+              />
+              <p id="previewPembayaranTunggak" class="mt-1 text-xs text-slate-500">
+                Nominal: <strong class="text-slate-700">Rp 5.000.000,00</strong> &bull; Dikalikan 3,00 mengurangi nilai dasar (minimal Rp 0,00).
+              </p>
+            </div>
+
+            <!-- Rata-rata Suku Bunga per Bulan & Rata-rata Cicilan 12 Bulan -->
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div>
+                <label for="inputSukuBungaBulan" class="block text-sm font-semibold text-slate-800">
+                  Rata-rata Suku Bunga / Bulan (%)
+                </label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  id="inputSukuBungaBulan"
+                  value="7,7057"
+                  class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                />
+                <p id="previewSukuBunga" class="mt-1 text-xs text-slate-500">
+                  Bunga terformat: <strong class="text-slate-700">7,7057%</strong> / bulan.
+                </p>
+              </div>
+
+              <div>
+                <label for="inputRataCicilan12Bln" class="block text-sm font-semibold text-slate-800">
+                  Rata-rata Cicilan Masuk / Bulan (12 Bulan Terakhir)
+                </label>
+                <input
+                  type="text"
+                  inputmode="decimal"
+                  id="inputRataCicilan12Bln"
+                  value="9"
+                  class="mt-1.5 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm font-semibold text-slate-900 transition focus:border-blue-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20"
+                />
+                <p class="mt-1 text-xs text-slate-500">
+                  Rasio tenor otomatis: <strong id="labelTenorOtomatis" class="text-slate-800">0,7500 (75,00%)</strong> dari skala 12,00 bulan.
+                </p>
+              </div>
+            </div>
+
+            <!-- Credit Quality Deduction Note -->
+            <div class="rounded-xl border border-amber-200/90 bg-amber-50/80 p-3.5 text-xs text-amber-950">
+              <p class="font-semibold text-amber-900">Catatan Perlindungan Potongan Kualitas Kredit (FID, SID, TID):</p>
+              <p class="mt-1 leading-relaxed text-amber-900/90">
+                Pengurangan kualitas kredit (FID, SID, TID) maksimal memotong <strong class="font-semibold">50,00%</strong> dari Biaya Pengelolaan Dealer dan Komisi Penjualan, serta <strong class="font-semibold">tidak memotong Bonus Kualitas</strong>. Batas minimal pencairan Bonus Kualitas adalah <strong class="font-semibold">Rp 100.000,00</strong>.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: Live Calculation Breakdown & KPIs -->
+      <div class="space-y-6 lg:col-span-6">
+        <!-- Hero Grand Total Card -->
+        <section aria-labelledby="heading-grand-total" class="print-card overflow-hidden rounded-2xl border border-blue-800/20 bg-gradient-to-br from-blue-800 via-blue-700 to-indigo-800 p-6 text-white shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="heading-grand-total" class="text-xs font-bold uppercase tracking-wider text-blue-100">
+              Total Estimasi Insentif Bulanan
+            </span>
+            <span id="badgeKehadiranTarif" class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-inset ring-white/25">
+              Tarif Hadir: Rp 80.000,00/hari
+            </span>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-baseline justify-between gap-2">
+            <div id="kpiGrandTotal" class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+              Rp 0,00
+            </div>
+            <div id="kpiTargetApplyStatus" class="text-xs font-semibold text-emerald-200">
+              Target Apply &ge; 40,00 tercapai
+            </div>
+          </div>
+
+          <!-- Mini KPI Row -->
+          <div class="mt-5 grid grid-cols-1 gap-3 border-t border-white/15 pt-4 sm:grid-cols-3">
+            <div class="rounded-xl bg-white/10 p-3 backdrop-blur-xs">
+              <p class="text-[11px] font-medium text-blue-100">Insentif Operasional &amp; Hadir</p>
+              <p id="kpiOperasional" class="mt-1 text-sm font-bold text-white sm:text-base">Rp 0,00</p>
+            </div>
+            <div class="rounded-xl bg-white/10 p-3 backdrop-blur-xs">
+              <p class="text-[11px] font-medium text-blue-100">Total Komisi Penjualan</p>
+              <p id="kpiKomisi" class="mt-1 text-sm font-bold text-white sm:text-base">Rp 0,00</p>
+            </div>
+            <div class="rounded-xl bg-white/10 p-3 backdrop-blur-xs">
+              <p class="text-[11px] font-medium text-blue-100">Bonus Kualitas Cair</p>
+              <p id="kpiBonusKualitas" class="mt-1 text-sm font-bold text-white sm:text-base">Rp 0,00</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Detailed Monthly Incentive Breakdown -->
+        <section aria-labelledby="heading-rincian-bulanan" class="print-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+          <div class="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <h2 id="heading-rincian-bulanan" class="text-base font-bold text-slate-900 sm:text-lg">
+                Rincian Insentif &amp; Komisi Bulanan
+              </h2>
+              <p class="text-xs text-slate-500">Perhitungan per komponen aturan Kredit Plus dengan pemisah ribuan &amp; desimal</p>
+            </div>
+          </div>
+
+          <div class="divide-y divide-slate-100 text-sm">
+            <!-- Uang Kehadiran -->
+            <div class="py-3">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-slate-800">Uang Kehadiran</p>
+                  <p id="detailKehadiranFormula" class="mt-0.5 text-xs text-slate-500">22,00 hari &times; Rp 80.000,00 (Apply &ge; 40,00)</p>
+                </div>
+                <span id="valUangKehadiran" class="shrink-0 font-bold text-slate-900">Rp 0,00</span>
+              </div>
+            </div>
+
+            <!-- Insentif Apply Limit -->
+            <div class="py-3">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-slate-800">Insentif Apply Limit</p>
+                  <p id="detailApplyFormula" class="mt-0.5 text-xs text-slate-500">42,00 Apply &times; Rp 20.000,00</p>
+                  <p id="detailApplyTargetNote" class="mt-1 text-xs font-medium text-emerald-700"></p>
+                </div>
+                <span id="valInsentifApply" class="shrink-0 font-bold text-slate-900">Rp 0,00</span>
+              </div>
+            </div>
+
+            <!-- Insentif Approve Limit -->
+            <div class="py-3">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-slate-800">Insentif Approve Limit</p>
+                  <p id="detailApproveFormula" class="mt-0.5 text-xs text-slate-500">95,00 terbayar &times; Rp 20.000,00 (Kuota maks: 5,00/hari &times; 22,00 hari = 110,00)</p>
+                </div>
+                <span id="valInsentifApprove" class="shrink-0 font-bold text-slate-900">Rp 0,00</span>
+              </div>
+              <div id="approveCapNotice" class="mt-2 hidden rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900"></div>
+            </div>
+
+            <!-- Komisi New Customer -->
+            <div class="py-3">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-slate-800">Komisi Penjualan New Customer (2,00%)</p>
+                  <p id="detailNewCustFormula" class="mt-0.5 text-xs text-slate-500">2,00% &times; Rp 45.000.000,00</p>
+                </div>
+                <span id="valKomisiNew" class="shrink-0 font-bold text-slate-900">Rp 0,00</span>
+              </div>
+            </div>
+
+            <!-- Komisi Customer RO -->
+            <div class="py-3">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-slate-800">Komisi Penjualan Customer RO (1,50%)</p>
+                  <p id="detailROFormula" class="mt-0.5 text-xs text-slate-500">1,50% &times; Rp 30.000.000,00</p>
+                </div>
+                <span id="valKomisiRO" class="shrink-0 font-bold text-slate-900">Rp 0,00</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Detailed Quality Bonus Calculation Panel -->
+        <section aria-labelledby="heading-rincian-kualitas" class="print-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h2 id="heading-rincian-kualitas" class="text-base font-bold text-slate-900 sm:text-lg">
+                Rincian Perhitungan Bonus Kualitas
+              </h2>
+              <p class="text-xs text-slate-500">Penalti tunggakan &times;3,00, pengali 50,00% (0,50), rasio tenor otomatis &amp; batas Rp 100.000,00</p>
+            </div>
+            <span id="badgeStatusBonusKualitas" class="inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold"></span>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div class="flex items-center justify-between gap-4 rounded-xl bg-slate-50 px-3.5 py-2.5">
+              <span class="text-slate-600">Penalti Tunggakan (Tunggakan &times; 3,00)</span>
+              <span id="valPenaltiTunggak" class="font-semibold text-rose-700">Rp 0,00</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 rounded-xl bg-slate-50 px-3.5 py-2.5">
+              <div>
+                <span class="text-slate-600">Selisih Mentah (Lancar &minus; Penalti &times;3,00)</span>
+                <span id="noteSelisihMentah" class="ml-1.5 text-xs text-slate-400"></span>
+              </div>
+              <span id="valSelisihMentah" class="font-semibold text-slate-800">Rp 0,00</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 rounded-xl bg-slate-50 px-3.5 py-2.5">
+              <span class="text-slate-600">Dasar Sebelum Pengali (min. Rp 0,00)</span>
+              <span id="valDasarBersih" class="font-bold text-slate-900">Rp 0,00</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 rounded-xl bg-slate-50 px-3.5 py-2.5">
+              <span class="text-slate-600">Rasio Tenor Terbayar (Rata-rata Cicilan / 12,00)</span>
+              <span id="valRasioTenor" class="font-semibold text-indigo-700">0,7500 (75,00%)</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 rounded-xl bg-slate-50 px-3.5 py-2.5">
+              <span class="text-slate-600">Rata-rata Suku Bunga / Bulan &amp; Pengali (50,00% / 0,50)</span>
+              <span id="valFaktorBungaPengali" class="font-semibold text-slate-800">7,7057% &times; 0,50</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 rounded-xl bg-slate-50 px-3.5 py-2.5">
+              <span class="text-slate-600">Hasil Rumus Mentah Bonus Kualitas</span>
+              <span id="valBonusMentah" class="font-semibold text-slate-800">Rp 0,00</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4 rounded-xl border border-indigo-100 bg-indigo-50/70 px-3.5 py-3">
+              <div>
+                <span class="font-bold text-indigo-950">Bonus Kualitas Dibayarkan</span>
+                <p id="noteBatasMinimal" class="text-xs text-indigo-800/80"></p>
+              </div>
+              <span id="valBonusDibayar" class="text-base font-extrabold text-indigo-900 sm:text-lg">Rp 0,00</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Action Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-xs no-print">
+          <p class="text-xs text-slate-500">
+            Data otomatis tersimpan di browser (<code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-700">localStorage</code>).
+          </p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              id="btnCopySourceCodeQuick"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+            >
+              <svg class="h-4 w-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+              <span>Salin Kode index.html</span>
+            </button>
+            <button
+              type="button"
+              id="btnCopySummaryBottom"
+              class="inline-flex items-center gap-2 rounded-xl bg-blue-700 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 sm:text-sm"
+            >
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>Salin Ringkasan</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Rules & GitHub + Vercel Deployment Guide -->
+        <section aria-labelledby="heading-panduan-deploy" class="print-card rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs sm:p-6">
+          <div class="mb-3 border-b border-slate-100 pb-3">
+            <h2 id="heading-panduan-deploy" class="text-base font-bold text-slate-900 sm:text-lg">
+              Catatan Aturan &amp; Panduan Deploy GitHub + Vercel
+            </h2>
+            <p class="text-xs text-slate-500">Ringkasan aturan insentif CRO dan langkah publikasi file tunggal index.html</p>
+          </div>
+
+          <div class="space-y-3 text-xs leading-relaxed text-slate-700 sm:text-sm">
+            <ul class="list-disc space-y-1.5 pl-5">
+              <li>
+                <strong>Uang Kehadiran &amp; Target 40 Apply Limit:</strong> Rp 20.000,00/hari, naik otomatis menjadi <strong>Rp 80.000,00/hari</strong> jika Total Apply Limit bulanan minimal <strong>40,00</strong>.
+              </li>
+              <li>
+                <strong>Apply &amp; Approve Limit:</strong> Rp 20.000,00 per Apply Limit; Approve Limit @ Rp 20.000,00 dengan batas kuota terbayar maksimal <strong>5,00 &times; Hari Hadir</strong>.
+              </li>
+              <li>
+                <strong>Komisi Penjualan:</strong> <strong>2,00%</strong> dari penjualan New Customer dan <strong>1,50%</strong> dari penjualan Customer RO.
+              </li>
+              <li>
+                <strong>Bonus Kualitas &amp; Perlindungan Potongan:</strong> <code class="rounded bg-slate-100 px-1.5 py-0.5 text-[11px]">(Pembayaran Lancar &minus; Tunggakan &times; 3,00) &times; Bunga/Bulan &times; Rasio Tenor &times; 50,00%</code> dengan batas minimal pencairan <strong>Rp 100.000,00</strong>. Potongan kualitas kredit (FID, SID, TID) dibatasi maksimal <strong>50,00%</strong> pada Biaya Pengelolaan Dealer &amp; Komisi Penjualan, dan tidak memotong Bonus Kualitas.
+              </li>
+            </ul>
+
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-xs text-slate-700">
+              <p class="font-bold text-slate-900">Langkah Deploy ke GitHub &amp; Vercel:</p>
+              <ol class="mt-1.5 list-decimal space-y-1 pl-4">
+                <li>Simpan kode aplikasi ini sebagai <code class="rounded bg-white px-1 py-0.5 font-semibold text-slate-900">index.html</code> di root repositori GitHub Anda.</li>
+                <li>Push perubahan ke branch utama (<code class="rounded bg-white px-1 py-0.5">main</code>).</li>
+                <li>Buka <strong>Vercel</strong>, pilih <em>Add New Project</em>, impor repositori GitHub tersebut, lalu klik <strong>Deploy</strong> (tidak perlu build command khusus untuk situs statis <code class="rounded bg-white px-1 py-0.5">index.html</code>).</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Source Code Viewer Modal -->
+  <div
+    id="codeModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 p-4 backdrop-blur-xs no-print"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="codeModalTitle"
+  >
+    <div class="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 text-slate-100 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 px-5 py-4">
+        <div>
+          <h2 id="codeModalTitle" class="text-base font-bold text-white sm:text-lg">
+            Kode Sumber Lengkap — index.html
+          </h2>
+          <p class="text-xs text-slate-400">
+            Siap diunggah ke repositori GitHub dan di-deploy langsung di Vercel.
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="btnCopySourceCode"
+            class="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-400"
+          >
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copySourceLabel">Salin Kode HTML</span>
+          </button>
+          <button
+            type="button"
+            id="btnCloseCodeModal"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700 bg-slate-800 text-slate-300 transition hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-blue-400"
+            aria-label="Tutup modal kode HTML"
+          >
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="code-scroll flex-1 overflow-auto bg-slate-950 p-4">
+        <pre id="sourceCodeDisplay" class="font-mono text-xs leading-relaxed text-emerald-300 whitespace-pre"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'kredit_plus_simulasi_insentif_v2';
+      var MIN_BONUS_PAYOUT = 100000;
+      var APPLY_TARGET_THRESHOLD = 40;
+      var APPROVE_DAILY_CAP = 5;
+
+      var DEFAULT_STATE = {
+        hariHadir: 22,
+        applyLimit: 42,
+        approveLimit: 95,
+        penjualanNew: 45000000,
+        penjualanRO: 30000000,
+        catatan: 'Simulasi bulanan target Apply Limit >= 40,00 dan Bonus Kualitas cair >= Rp 100.000,00.',
+        pembayaranLancar: 120000000,
+        pembayaranTunggak: 5000000,
+        sukuBungaBulan: 7.7057,
+        rataCicilan12Bln: 9,
+      };
+
+      var PRESETS = {
+        target_40_tercapai: {
+          hariHadir: 23,
+          applyLimit: 46,
+          approveLimit: 108,
+          penjualanNew: 60000000,
+          penjualanRO: 40000000,
+          catatan: 'Target 40+ Tercapai: Apply Limit >= 40,00 sehingga Uang Kehadiran Rp 80.000,00/hari.',
+          pembayaranLancar: 150000000,
+          pembayaranTunggak: 4000000,
+          sukuBungaBulan: 7.7057,
+          rataCicilan12Bln: 10,
+        },
+        bawah_target_40: {
+          hariHadir: 21,
+          applyLimit: 28,
+          approveLimit: 65,
+          penjualanNew: 30000000,
+          penjualanRO: 20000000,
+          catatan: 'Di Bawah Target 40: Apply Limit < 40,00 sehingga Uang Kehadiran Rp 20.000,00/hari.',
+          pembayaranLancar: 95000000,
+          pembayaranTunggak: 3000000,
+          sukuBungaBulan: 7.7057,
+          rataCicilan12Bln: 8.5,
+        },
+        tunggakan_menggerus: {
+          hariHadir: 20,
+          applyLimit: 35,
+          approveLimit: 80,
+          penjualanNew: 35000000,
+          penjualanRO: 25000000,
+          catatan: 'Tunggakan Menggerus Bonus: Pembayaran Tertunggak x 3,00 menggerus dasar Bonus Kualitas menjadi Rp 0,00.',
+          pembayaranLancar: 45000000,
+          pembayaranTunggak: 20000000,
+          sukuBungaBulan: 7.7057,
+          rataCicilan12Bln: 7,
+        },
+        bonus_cair_100rb: {
+          hariHadir: 22,
+          applyLimit: 44,
+          approveLimit: 90,
+          penjualanNew: 40000000,
+          penjualanRO: 25000000,
+          catatan: 'Bonus Cair >= 100rb: Hasil rumus Bonus Kualitas memenuhi batas minimal pencairan Rp 100.000,00.',
+          pembayaranLancar: 85000000,
+          pembayaranTunggak: 1000000,
+          sukuBungaBulan: 7.7057,
+          rataCicilan12Bln: 9.5,
+        },
+        reset: {
+          hariHadir: 0,
+          applyLimit: 0,
+          approveLimit: 0,
+          penjualanNew: 0,
+          penjualanRO: 0,
+          catatan: '',
+          pembayaranLancar: 0,
+          pembayaranTunggak: 0,
+          sukuBungaBulan: 0,
+          rataCicilan12Bln: 0,
+        },
+      };
+
+      function clamp(val, min, max) {
+        var n = Number(val);
+        if (!isFinite(n)) return min;
+        return Math.min(max, Math.max(min, n));
+      }
+
+      function parseNonNegNumber(rawVal, fallback) {
+        if (rawVal === '' || rawVal === null || rawVal === undefined) return fallback;
+        if (typeof rawVal === 'number') {
+          return isFinite(rawVal) && rawVal >= 0 ? rawVal : fallback;
+        }
+        var str = String(rawVal).trim();
+        if (!str) return fallback;
+
+        // Strip currency labels, spaces, percent signs, and letters
+        str = str.replace(/rp/gi, '').replace(/%/g, '').replace(/\s+/g, '');
+
+        // Normalize Indonesian/international dot thousands & comma/dot decimals
+        var lastDot = str.lastIndexOf('.');
+        var lastComma = str.lastIndexOf(',');
+        var normalized = str;
+
+        if (lastComma > -1 && lastDot > -1) {
+          if (lastComma > lastDot) {
+            // Indonesian style: 120.000.000,50 -> dots thousands, comma decimal
+            normalized = str.replace(/\./g, '').replace(',', '.');
+          } else {
+            // Dot decimal with comma thousands: 120,000,000.50
+            normalized = str.replace(/,/g, '');
+          }
+        } else if (lastComma > -1) {
+          // Single comma: treat as decimal separator (e.g. 7,7057 or 8,5)
+          normalized = str.replace(/\./g, '').replace(',', '.');
+        } else if (lastDot > -1) {
+          // Single or multiple dots: check if trailing segment looks like 3-digit thousands group
+          var parts = str.split('.');
+          var allThousands =
+            parts.length > 1 &&
+            parts.slice(1).every(function (seg) {
+              return seg.length === 3;
+            }) &&
+            parts[0].length >= 1;
+          if (allThousands) {
+            normalized = parts.join('');
+          } else if (parts.length > 2) {
+            // Multiple dots with non-3-digit tail: keep last dot as decimal, strip earlier dots
+            var tail = parts.pop();
+            normalized = parts.join('') + '.' + tail;
+          }
+        }
+
+        var parsed = Number(normalized);
+        if (!isFinite(parsed) || parsed < 0) return fallback;
+        return parsed;
+      }
+
+      function formatDotIntegerInput(num) {
+        var n = Math.round(clamp(parseNonNegNumber(num, 0), 0, 1e14));
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatDotDecimalInput(num, maxDecimals) {
+        var maxDec = typeof maxDecimals === 'number' && isFinite(maxDecimals) ? Math.max(0, Math.floor(maxDecimals)) : 4;
+        var n = clamp(parseNonNegNumber(num, 0), 0, 1e14);
+        var fixed = n.toFixed(maxDec).replace(/(\.\d*?[1-9])0+$/, '$1').replace(/\.0+$/, '');
+        var parts = fixed.split('.');
+        var intFormatted = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        if (parts.length > 1 && parts[1].length > 0) {
+          return intFormatted + ',' + parts[1];
+        }
+        return intFormatted;
+      }
+
+      function formatLiveIntegerWhileTyping(rawVal) {
+        var str = String(rawVal || '');
+        if (!str.trim()) return '';
+        var digitsOnly = str.replace(/\D/g, '');
+        if (!digitsOnly) return '';
+        // Strip leading zeros while keeping at least one digit
+        var stripped = digitsOnly.replace(/^0+(?=\d)/, '');
+        return stripped.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function formatLiveDecimalWhileTyping(rawVal, maxDecimals) {
+        var maxDec = typeof maxDecimals === 'number' && isFinite(maxDecimals) ? Math.max(0, Math.floor(maxDecimals)) : 4;
+        var str = String(rawVal || '');
+        if (!str.trim()) return '';
+
+        // Allow comma or dot as decimal separator while typing
+        var cleaned = str.replace(/[^0-9.,]/g, '');
+        if (!cleaned) return '';
+
+        var hasComma = cleaned.indexOf(',') > -1;
+        var hasDot = cleaned.indexOf('.') > -1;
+        var sepIndex = -1;
+
+        if (hasComma && hasDot) {
+          sepIndex = Math.max(cleaned.lastIndexOf(','), cleaned.lastIndexOf('.'));
+        } else if (hasComma) {
+          sepIndex = cleaned.lastIndexOf(',');
+        } else if (hasDot) {
+          var dotParts = cleaned.split('.');
+          var looksLikeThousands =
+            dotParts.length > 1 &&
+            dotParts.slice(1).every(function (seg, idx) {
+              return seg.length === 3 || (idx === dotParts.length - 1 && seg.length < 3 && dotParts.length > 2);
+            });
+          if (!looksLikeThousands) {
+            sepIndex = cleaned.lastIndexOf('.');
+          } else {
+            // Pure dot-grouped integer while typing
+            var intDigits = dotParts.join('').replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+            return intDigits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+          }
+        }
+
+        if (sepIndex > -1) {
+          var intPartRaw = cleaned.slice(0, sepIndex).replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+          var decPartRaw = cleaned.slice(sepIndex + 1).replace(/\D/g, '').slice(0, maxDec);
+          var intFmt = (intPartRaw || '0').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+          return intFmt + ',' + decPartRaw;
+        }
+
+        var onlyInt = cleaned.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+        return onlyInt.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      }
+
+      function countDigitsBeforeCaret(str, caretPos) {
+        var slice = String(str || '').slice(0, Math.max(0, caretPos));
+        var match = slice.match(/[0-9,]/g);
+        return match ? match.length : 0;
+      }
+
+      function setCaretByDigitCount(inputEl, digitOrCommaCount) {
+        if (!inputEl || typeof inputEl.setSelectionRange !== 'function') return;
+        var val = String(inputEl.value || '');
+        if (digitOrCommaCount <= 0) {
+          inputEl.setSelectionRange(0, 0);
+          return;
+        }
+        var seen = 0;
+        var pos = val.length;
+        for (var i = 0; i < val.length; i++) {
+          if (/[0-9,]/.test(val.charAt(i))) {
+            seen++;
+            if (seen >= digitOrCommaCount) {
+              pos = i + 1;
+              break;
+            }
+          }
+        }
+        try {
+          inputEl.setSelectionRange(pos, pos);
+        } catch (err) {
+          // Ignore if input is not focused
+        }
+      }
+
+      function saveStateToStorage(state) {
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota or restricted mode errors
+        }
+      }
+
+      function computeCalculations(state) {
+        var s = sanitizeState(state);
+
+        // 1. Attendance & Apply target check
+        var isApplyTargetMet = s.applyLimit >= APPLY_TARGET_THRESHOLD;
+        var applyDeficit = Math.max(0, APPLY_TARGET_THRESHOLD - s.applyLimit);
+        var tarifHadirPerHari = isApplyTargetMet ? 80000 : 20000;
+        var uangKehadiran = s.hariHadir * tarifHadirPerHari;
+
+        // 2. Apply Limit incentive
+        var insentifApply = s.applyLimit * 20000;
+
+        // 3. Approve Limit incentive with daily cap = 5 * hariHadir
+        var maxApproveEligible = s.hariHadir * APPROVE_DAILY_CAP;
+        var approveTerbayar = Math.min(s.approveLimit, maxApproveEligible);
+        var approveCappedExcess = Math.max(0, s.approveLimit - maxApproveEligible);
+        var insentifApprove = approveTerbayar * 20000;
+
+        // 4 & 5. Sales commissions
+        var komisiNew = s.penjualanNew * 0.02;
+        var komisiRO = s.penjualanRO * 0.015;
+        var totalKomisi = komisiNew + komisiRO;
+
+        // Operational & attendance subtotal
+        var totalOperasional = uangKehadiran + insentifApply + insentifApprove;
+
+        // 6. Quality Bonus calculation
+        var penaltiTunggak = s.pembayaranTunggak * 3;
+        var selisihMentah = s.pembayaranLancar - penaltiTunggak;
+        var dasarBersih = Math.max(0, selisihMentah);
+        var rasioTenor = clamp(s.rataCicilan12Bln / 12, 0, 1);
+        var tingkatBungaBulan = s.sukuBungaBulan / 100;
+        var bonusMentah = dasarBersih * tingkatBungaBulan * rasioTenor * 0.5;
+        var isBonusCair = bonusMentah >= MIN_BONUS_PAYOUT;
+        var bonusKualitasDibayar = isBonusCair ? bonusMentah : 0;
+        var selisihKeBatas100rb = Math.max(0, MIN_BONUS_PAYOUT - bonusMentah);
+
+        // Grand Total
+        var grandTotal = totalOperasional + totalKomisi + bonusKualitasDibayar;
+
+        return {
+          state: s,
+          isApplyTargetMet: isApplyTargetMet,
+          applyDeficit: applyDeficit,
+          tarifHadirPerHari: tarifHadirPerHari,
+          uangKehadiran: uangKehadiran,
+          insentifApply: insentifApply,
+          maxApproveEligible: maxApproveEligible,
+          approveTerbayar: approveTerbayar,
+          approveCappedExcess: approveCappedExcess,
+          insentifApprove: insentifApprove,
+          komisiNew: komisiNew,
+          komisiRO: komisiRO,
+          totalKomisi: totalKomisi,
+          totalOperasional: totalOperasional,
+          penaltiTunggak: penaltiTunggak,
+          selisihMentah: selisihMentah,
+          dasarBersih: dasarBersih,
+          rasioTenor: rasioTenor,
+          bonusMentah: bonusMentah,
+          isBonusCair: isBonusCair,
+          bonusKualitasDibayar: bonusKualitasDibayar,
+          selisihKeBatas100rb: selisihKeBatas100rb,
+          grandTotal: grandTotal,
+        };
+      }
+
+      function buildSummaryText(calc) {
+        var s = calc.state;
+        var tenorPct = formatPercentID(calc.rasioTenor * 100, 2);
+        var tenorDec = formatDecimalID(calc.rasioTenor, 4);
+        var lines = [
+          '=== RINGKASAN SIMULASI INSENTIF & BONUS KUALITAS (KREDIT PLUS) ===',
+          'Hari Hadir: ' + formatDecimalID(s.hariHadir, 2) + ' hari | Tarif Hadir: ' + formatIDR(calc.tarifHadirPerHari, 2) + '/hari',
+          'Total Apply Limit: ' +
+            formatDecimalID(s.applyLimit, 2) +
+            ' (Target >= 40,00: ' +
+            (calc.isApplyTargetMet
+              ? 'TERCAPAI'
+              : 'BELUM TERCAPAI, KURANG ' + formatDecimalID(calc.applyDeficit, 2)) +
+            ')',
+          'Total Approve Limit: ' +
+            formatDecimalID(s.approveLimit, 2) +
+            ' (Terbayar: ' +
+            formatDecimalID(calc.approveTerbayar, 2) +
+            ' | Maks kuota: ' +
+            formatDecimalID(calc.maxApproveEligible, 2) +
+            (calc.approveCappedExcess > 0 ? ' | Kelebihan: ' + formatDecimalID(calc.approveCappedExcess, 2) : '') +
+            ')',
+          'Penjualan New Customer (2,00%): ' + formatIDR(s.penjualanNew, 2) + ' -> ' + formatIDR(calc.komisiNew, 2),
+          'Penjualan Customer RO (1,50%): ' + formatIDR(s.penjualanRO, 2) + ' -> ' + formatIDR(calc.komisiRO, 2),
+          '---------------------------------------------------------------',
+          '1. Uang Kehadiran: ' + formatIDR(calc.uangKehadiran, 2),
+          '2. Insentif Apply Limit: ' + formatIDR(calc.insentifApply, 2),
+          '3. Insentif Approve Limit: ' + formatIDR(calc.insentifApprove, 2),
+          '4. Komisi New Customer (2,00%): ' + formatIDR(calc.komisiNew, 2),
+          '5. Komisi Customer RO (1,50%): ' + formatIDR(calc.komisiRO, 2),
+          '---------------------------------------------------------------',
+          'SIMULASI BONUS KUALITAS:',
+          '- Pembayaran Lancar: ' + formatIDR(s.pembayaranLancar, 2),
+          '- Pembayaran Tertunggak: ' + formatIDR(s.pembayaranTunggak, 2) + ' (Penalti x3,00: ' + formatIDR(calc.penaltiTunggak, 2) + ')',
+          '- Dasar Sebelum Pengali (min. Rp 0,00): ' + formatIDR(calc.dasarBersih, 2),
+          '- Rata-rata Suku Bunga / Bulan: ' + formatPercentID(s.sukuBungaBulan, 4) + ' & Pengali: 50,00% (0,50)',
+          '- Rata-rata Cicilan Masuk / Bulan (12 Bln): ' + formatDecimalID(s.rataCicilan12Bln, 2) + ' -> Rasio Tenor: ' + tenorDec + ' (' + tenorPct + ')',
+          '- Hasil Rumus Mentah: ' + formatIDR(calc.bonusMentah, 2),
+          '- Bonus Kualitas Dibayarkan (Min. Rp 100.000,00): ' +
+            formatIDR(calc.bonusKualitasDibayar, 2) +
+            (calc.isBonusCair
+              ? ' [CAIR]'
+              : ' [TIDAK CAIR - KURANG ' + formatIDR(calc.selisihKeBatas100rb, 2) + ' KE BATAS Rp 100.000,00]'),
+          '===============================================================',
+          'TOTAL ESTIMASI INSENTIF BULANAN: ' + formatIDR(calc.grandTotal, 2),
+        ];
+
+        if (s.catatan && s.catatan.trim() !== '') {
+          lines.push('Keterangan: ' + s.catatan.trim());
+        }
+
+        return lines.join('\n');
+      }
+
+      function copyTextToClipboard(text, onSuccess, onError) {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).then(
+            function () {
+              if (typeof onSuccess === 'function') onSuccess();
+            },
+            function () {
+              fallbackExecCommandCopy(text, onSuccess, onError);
+            }
+          );
+        } else {
+          fallbackExecCommandCopy(text, onSuccess, onError);
+        }
+      }
+
+      function fallbackExecCommandCopy(text, onSuccess, onError) {
+        try {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.setAttribute('readonly', '');
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          document.body.appendChild(textarea);
+          textarea.select();
+          var ok = document.execCommand('copy');
+          document.body.removeChild(textarea);
+          if (ok) {
+            if (typeof onSuccess === 'function') onSuccess();
+          } else if (typeof onError === 'function') {
+            onError();
+          }
+        } catch (err) {
+          if (typeof onError === 'function') onError();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        var bannerTimeout = null;
+        var currentState = loadStateFromStorage();
+
+        // Cache DOM elements safely
+        var els = {
+          statusBanner: document.getElementById('statusBanner'),
+          inputHariHadir: document.getElementById('inputHariHadir'),
+          inputApplyLimit: document.getElementById('inputApplyLimit'),
+          inputApproveLimit: document.getElementById('inputApproveLimit'),
+          inputPenjualanNew: document.getElementById('inputPenjualanNew'),
+          inputPenjualanRO: document.getElementById('inputPenjualanRO'),
+          inputCatatan: document.getElementById('inputCatatan'),
+          inputPembayaranLancar: document.getElementById('inputPembayaranLancar'),
+          inputPembayaranTunggak: document.getElementById('inputPembayaranTunggak'),
+          inputSukuBungaBulan: document.getElementById('inputSukuBungaBulan'),
+          inputRataCicilan12Bln: document.getElementById('inputRataCicilan12Bln'),
+
+          previewHariHadir: document.getElementById('previewHariHadir'),
+          previewApplyLimit: document.getElementById('previewApplyLimit'),
+          previewApproveLimit: document.getElementById('previewApproveLimit'),
+          previewPenjualanNew: document.getElementById('previewPenjualanNew'),
+          previewPenjualanRO: document.getElementById('previewPenjualanRO'),
+          previewPembayaranLancar: document.getElementById('previewPembayaranLancar'),
+          previewPembayaranTunggak: document.getElementById('previewPembayaranTunggak'),
+          previewSukuBunga: document.getElementById('previewSukuBunga'),
+          labelTenorOtomatis: document.getElementById('labelTenorOtomatis'),
+
+          badgeKehadiranTarif: document.getElementById('badgeKehadiranTarif'),
+          kpiGrandTotal: document.getElementById('kpiGrandTotal'),
+          kpiTargetApplyStatus: document.getElementById('kpiTargetApplyStatus'),
+          kpiOperasional: document.getElementById('kpiOperasional'),
+          kpiKomisi: document.getElementById('kpiKomisi'),
+          kpiBonusKualitas: document.getElementById('kpiBonusKualitas'),
+
+          detailKehadiranFormula: document.getElementById('detailKehadiranFormula'),
+          valUangKehadiran: document.getElementById('valUangKehadiran'),
+          detailApplyFormula: document.getElementById('detailApplyFormula'),
+          detailApplyTargetNote: document.getElementById('detailApplyTargetNote'),
+          valInsentifApply: document.getElementById('valInsentifApply'),
+          detailApproveFormula: document.getElementById('detailApproveFormula'),
+          valInsentifApprove: document.getElementById('valInsentifApprove'),
+          approveCapNotice: document.getElementById('approveCapNotice'),
+          detailNewCustFormula: document.getElementById('detailNewCustFormula'),
+          valKomisiNew: document.getElementById('valKomisiNew'),
+          detailROFormula: document.getElementById('detailROFormula'),
+          valKomisiRO: document.getElementById('valKomisiRO'),
+
+          badgeStatusBonusKualitas: document.getElementById('badgeStatusBonusKualitas'),
+          valPenaltiTunggak: document.getElementById('valPenaltiTunggak'),
+          valSelisihMentah: document.getElementById('valSelisihMentah'),
+          noteSelisihMentah: document.getElementById('noteSelisihMentah'),
+          valDasarBersih: document.getElementById('valDasarBersih'),
+          valRasioTenor: document.getElementById('valRasioTenor'),
+          valFaktorBungaPengali: document.getElementById('valFaktorBungaPengali'),
+          valBonusMentah: document.getElementById('valBonusMentah'),
+          valBonusDibayar: document.getElementById('valBonusDibayar'),
+          noteBatasMinimal: document.getElementById('noteBatasMinimal'),
+
+          printTimestamp: document.getElementById('printTimestamp'),
+          printNotes: document.getElementById('printNotes'),
+
+          btnCopySummaryTop: document.getElementById('btnCopySummaryTop'),
+          btnCopySummaryBottom: document.getElementById('btnCopySummaryBottom'),
+          btnCopySourceCodeQuick: document.getElementById('btnCopySourceCodeQuick'),
+          btnResetHeader: document.getElementById('btnResetHeader'),
+          btnPrintPage: document.getElementById('btnPrintPage'),
+          btnOpenCodeModal: document.getElementById('btnOpenCodeModal'),
+          btnCloseCodeModal: document.getElementById('btnCloseCodeModal'),
+          btnCopySourceCode: document.getElementById('btnCopySourceCode'),
+          copySourceLabel: document.getElementById('copySourceLabel'),
+          codeModal: document.getElementById('codeModal'),
+          sourceCodeDisplay: document.getElementById('sourceCodeDisplay'),
+        };
+
+        function showBanner(message, tone) {
+          if (!els.statusBanner) return;
+          if (bannerTimeout) {
+            window.clearTimeout(bannerTimeout);
+          }
+          var toneClasses = {
+            success: 'border-emerald-200 bg-emerald-50 text-emerald-900',
+            warning: 'border-amber-200 bg-amber-50 text-amber-900',
+            error: 'border-rose-200 bg-rose-50 text-rose-900',
+            info: 'border-blue-200 bg-blue-50 text-blue-900',
+          };
+          els.statusBanner.className =
+            'mb-5 rounded-xl border px-4 py-3 text-sm font-medium shadow-xs no-print ' +
+            (toneClasses[tone] || toneClasses.info);
+          els.statusBanner.textContent = message;
+          els.statusBanner.classList.remove('hidden');
+
+          bannerTimeout = window.setTimeout(function () {
+            if (els.statusBanner) {
+              els.statusBanner.classList.add('hidden');
+            }
+          }, 3500);
+        }
+
+        function syncInputsFromState(s) {
+          if (els.inputHariHadir) els.inputHariHadir.value = formatDotIntegerInput(s.hariHadir);
+          if (els.inputApplyLimit) els.inputApplyLimit.value = formatDotIntegerInput(s.applyLimit);
+          if (els.inputApproveLimit) els.inputApproveLimit.value = formatDotIntegerInput(s.approveLimit);
+          if (els.inputPenjualanNew) els.inputPenjualanNew.value = formatDotIntegerInput(s.penjualanNew);
+          if (els.inputPenjualanRO) els.inputPenjualanRO.value = formatDotIntegerInput(s.penjualanRO);
+          if (els.inputCatatan) els.inputCatatan.value = s.catatan;
+          if (els.inputPembayaranLancar) els.inputPembayaranLancar.value = formatDotIntegerInput(s.pembayaranLancar);
+          if (els.inputPembayaranTunggak) els.inputPembayaranTunggak.value = formatDotIntegerInput(s.pembayaranTunggak);
+          if (els.inputSukuBungaBulan) els.inputSukuBungaBulan.value = formatDotDecimalInput(s.sukuBungaBulan, 4);
+          if (els.inputRataCicilan12Bln) els.inputRataCicilan12Bln.value = formatDotDecimalInput(s.rataCicilan12Bln, 2);
+        }
+        function getFullSourceHtml() {
+          return '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        }
+
+        function handleCopySourceCodeDirect() {
+          var codeText = getFullSourceHtml();
+          if (els.sourceCodeDisplay) {
+            els.sourceCodeDisplay.textContent = codeText;
+          }
+          copyTextToClipboard(
+            codeText,
+            function () {
+              if (els.copySourceLabel) {
+                els.copySourceLabel.textContent = 'Tersalin!';
+              }
+              showBanner('Kode lengkap index.html berhasil disalin ke clipboard.', 'success');
+            },
+            function () {
+              showBanner('Gagal menyalin kode HTML secara otomatis.', 'warning');
+            }
+          );
+        }
+
+        function openCodeModal() {
+          if (!els.codeModal || !els.sourceCodeDisplay) return;
+          els.sourceCodeDisplay.textContent = getFullSourceHtml();
+          if (els.copySourceLabel) {
+            els.copySourceLabel.textContent = 'Salin Kode HTML';
+          }
+          els.codeModal.classList.remove('hidden');
+          els.codeModal.classList.add('flex');
+        }
+
+        function closeCodeModal() {
+          if (!els.codeModal) return;
+          els.codeModal.classList.add('hidden');
+          els.codeModal.classList.remove('flex');
+        }
+
+        // Bind dot-formatted integer inputs with caret preservation
+        var integerInputs = [
+          els.inputHariHadir,
+          els.inputApplyLimit,
+          els.inputApproveLimit,
+          els.inputPenjualanNew,
+          els.inputPenjualanRO,
+          els.inputPembayaranLancar,
+          els.inputPembayaranTunggak,
+        ];
+
+        for (var i = 0; i < integerInputs.length; i++) {
+          (function (inp) {
+            if (!inp) return;
+            inp.addEventListener('input', function () {
+              var prevCaret = typeof inp.selectionStart === 'number' ? inp.selectionStart : inp.value.length;
+              var markersBefore = countDigitsBeforeCaret(inp.value, prevCaret);
+              var formatted = formatLiveIntegerWhileTyping(inp.value);
+              if (inp.value !== formatted) {
+                inp.value = formatted;
+                setCaretByDigitCount(inp, markersBefore);
+              }
+              handleInputChange();
+            });
+            inp.addEventListener('blur', function () {
+              var parsed = parseNonNegNumber(inp.value, 0);
+              inp.value = formatDotIntegerInput(parsed);
+              handleInputChange();
+            });
+          })(integerInputs[i]);
+        }
+
+        // Bind dot-formatted decimal inputs (interest rate & average monthly installments)
+        var decimalInputConfigs = [
+          { el: els.inputSukuBungaBulan, maxDec: 4 },
+          { el: els.inputRataCicilan12Bln, maxDec: 2 },
+        ];
+
+        for (var d = 0; d < decimalInputConfigs.length; d++) {
+          (function (cfg) {
+            var inp = cfg.el;
+            if (!inp) return;
+            inp.addEventListener('input', function () {
+              var prevCaret = typeof inp.selectionStart === 'number' ? inp.selectionStart : inp.value.length;
+              var markersBefore = countDigitsBeforeCaret(inp.value, prevCaret);
+              var formatted = formatLiveDecimalWhileTyping(inp.value, cfg.maxDec);
+              if (inp.value !== formatted) {
+                inp.value = formatted;
+                setCaretByDigitCount(inp, markersBefore);
+              }
+              handleInputChange();
+            });
+            inp.addEventListener('blur', function () {
+              var parsed = parseNonNegNumber(inp.value, 0);
+              inp.value = formatDotDecimalInput(parsed, cfg.maxDec);
+              handleInputChange();
+            });
+          })(decimalInputConfigs[d]);
+        }
+
+        if (els.inputCatatan) {
+          els.inputCatatan.addEventListener('input', handleInputChange);
+          els.inputCatatan.addEventListener('change', handleInputChange);
+        }
+
+        if (els.btnResetHeader) {
+          els.btnResetHeader.addEventListener('click', function () {
+            applyPreset('reset');
+          });
+        }
+
+        if (els.btnCopySourceCodeQuick) {
+          els.btnCopySourceCodeQuick.addEventListener('click', handleCopySourceCodeDirect);
+        }
+
+        function renderUI() {
+          var calc = computeCalculations(currentState);
+          var s = calc.state;
+          var tenorDec = formatDecimalID(calc.rasioTenor, 4);
+          var tenorPct = formatPercentID(calc.rasioTenor * 100, 2);
+          var bungaFmt = formatPercentID(s.sukuBungaBulan, 4);
+
+          // Formatted previews under numeric inputs
+          if (els.previewHariHadir) {
+            els.previewHariHadir.innerHTML =
+              'Terformat: <strong class="text-slate-700">' +
+              formatDecimalID(s.hariHadir, 2) +
+              ' hari</strong> &bull; Rp 20.000,00/hari; otomatis menjadi <strong class="text-slate-700">Rp 80.000,00/hari</strong> jika Apply Limit &ge; 40,00.';
+          }
+          if (els.previewApplyLimit) {
+            els.previewApplyLimit.innerHTML =
+              'Terformat: <strong class="text-slate-700">' +
+              formatDecimalID(s.applyLimit, 2) +
+              ' Apply</strong> &bull; Setiap Apply Limit bernilai Rp 20.000,00.';
+          }
+          if (els.previewApproveLimit) {
+            els.previewApproveLimit.innerHTML =
+              'Terformat: <strong class="text-slate-700">' +
+              formatDecimalID(s.approveLimit, 2) +
+              ' Approve</strong> &bull; Batas kuota terbayar = Hari Hadir &times; 5,00 (' +
+              formatDecimalID(calc.maxApproveEligible, 2) +
+              ').';
+          }
+          if (els.previewPenjualanNew) {
+            els.previewPenjualanNew.innerHTML =
+              '<strong class="text-slate-700">' +
+              formatIDR(s.penjualanNew, 2) +
+              '</strong> &bull; Komisi <strong class="text-slate-700">2,00%</strong>.';
+          }
+          if (els.previewPenjualanRO) {
+            els.previewPenjualanRO.innerHTML =
+              '<strong class="text-slate-700">' +
+              formatIDR(s.penjualanRO, 2) +
+              '</strong> &bull; Komisi <strong class="text-slate-700">1,50%</strong>.';
+          }
+          if (els.previewPembayaranLancar) {
+            els.previewPembayaranLancar.innerHTML =
+              'Nominal: <strong class="text-slate-700">' + formatIDR(s.pembayaranLancar, 2) + '</strong>';
+          }
+          if (els.previewPembayaranTunggak) {
+            els.previewPembayaranTunggak.innerHTML =
+              'Nominal: <strong class="text-slate-700">' +
+              formatIDR(s.pembayaranTunggak, 2) +
+              '</strong> &bull; Dikalikan 3,00 mengurangi nilai dasar (minimal Rp 0,00).';
+          }
+          if (els.previewSukuBunga) {
+            els.previewSukuBunga.innerHTML =
+              'Bunga terformat: <strong class="text-slate-700">' + bungaFmt + '</strong> / bulan.';
+          }
+          if (els.labelTenorOtomatis) {
+            els.labelTenorOtomatis.textContent = tenorDec + ' (' + tenorPct + ')';
+          }
+
+          // Hero KPIs
+          if (els.kpiGrandTotal) {
+            els.kpiGrandTotal.textContent = formatIDR(calc.grandTotal, 2);
+          }
+          if (els.badgeKehadiranTarif) {
+            els.badgeKehadiranTarif.textContent = 'Tarif Hadir: ' + formatIDR(calc.tarifHadirPerHari, 2) + '/hari';
+          }
+          if (els.kpiTargetApplyStatus) {
+            if (calc.isApplyTargetMet) {
+              els.kpiTargetApplyStatus.textContent =
+                'Target Apply >= 40,00 tercapai (' + formatDecimalID(s.applyLimit, 2) + ' / 40,00)';
+              els.kpiTargetApplyStatus.className = 'text-xs font-semibold text-emerald-200';
+            } else {
+              els.kpiTargetApplyStatus.textContent =
+                'Kurang ' + formatDecimalID(calc.applyDeficit, 2) + ' Apply untuk tarif Rp 80.000,00/hari';
+              els.kpiTargetApplyStatus.className = 'text-xs font-semibold text-amber-200';
+            }
+          }
+          if (els.kpiOperasional) {
+            els.kpiOperasional.textContent = formatIDR(calc.totalOperasional, 2);
+          }
+          if (els.kpiKomisi) {
+            els.kpiKomisi.textContent = formatIDR(calc.totalKomisi, 2);
+          }
+          if (els.kpiBonusKualitas) {
+            els.kpiBonusKualitas.textContent = formatIDR(calc.bonusKualitasDibayar, 2);
+          }
+
+          // Monthly Breakdown rows
+          if (els.detailKehadiranFormula) {
+            els.detailKehadiranFormula.textContent =
+              formatDecimalID(s.hariHadir, 2) +
+              ' hari \u00d7 ' +
+              formatIDR(calc.tarifHadirPerHari, 2) +
+              (calc.isApplyTargetMet ? ' (Total Apply \u2265 40,00)' : ' (Total Apply < 40,00)');
+          }
+          if (els.valUangKehadiran) {
+            els.valUangKehadiran.textContent = formatIDR(calc.uangKehadiran, 2);
+          }
+
+          if (els.detailApplyFormula) {
+            els.detailApplyFormula.textContent = formatDecimalID(s.applyLimit, 2) + ' Apply \u00d7 Rp 20.000,00';
+          }
+          if (els.detailApplyTargetNote) {
+            if (calc.isApplyTargetMet) {
+              els.detailApplyTargetNote.textContent =
+                'Status Target 40,00 Apply Limit: Tercapai (' + formatDecimalID(s.applyLimit, 2) + ' \u2265 40,00).';
+              els.detailApplyTargetNote.className = 'mt-1 text-xs font-medium text-emerald-700';
+            } else {
+              els.detailApplyTargetNote.textContent =
+                'Status Target 40,00 Apply Limit: Belum tercapai (kurang ' + formatDecimalID(calc.applyDeficit, 2) + ' Apply).';
+              els.detailApplyTargetNote.className = 'mt-1 text-xs font-medium text-amber-700';
+            }
+          }
+          if (els.valInsentifApply) {
+            els.valInsentifApply.textContent = formatIDR(calc.insentifApply, 2);
+          }
+
+          if (els.detailApproveFormula) {
+            els.detailApproveFormula.textContent =
+              formatDecimalID(calc.approveTerbayar, 2) +
+              ' terbayar \u00d7 Rp 20.000,00 (Kuota maks: 5,00/hari \u00d7 ' +
+              formatDecimalID(s.hariHadir, 2) +
+              ' hari = ' +
+              formatDecimalID(calc.maxApproveEligible, 2) +
+              ')';
+          }
+          if (els.valInsentifApprove) {
+            els.valInsentifApprove.textContent = formatIDR(calc.insentifApprove, 2);
+          }
+
+          if (els.approveCapNotice) {
+            if (calc.approveCappedExcess > 0) {
+              els.approveCapNotice.innerHTML =
+                '<strong>Kelebihan di Atas Batas Kuota:</strong> Input Approve Limit ' +
+                formatDecimalID(s.approveLimit, 2) +
+                ', namun yang dihitung terbayar maksimal <strong>' +
+                formatDecimalID(calc.maxApproveEligible, 2) +
+                '</strong> (5,00/hari &times; ' +
+                formatDecimalID(s.hariHadir, 2) +
+                ' hari hadir). Kelebihan <strong>' +
+                formatDecimalID(calc.approveCappedExcess, 2) +
+                ' Approve</strong> tidak dihitung dalam insentif terbayar.';
+              els.approveCapNotice.classList.remove('hidden');
+            } else {
+              els.approveCapNotice.textContent = '';
+              els.approveCapNotice.classList.add('hidden');
+            }
+          }
+
+          if (els.detailNewCustFormula) {
+            els.detailNewCustFormula.textContent = '2,00% \u00d7 ' + formatIDR(s.penjualanNew, 2);
+          }
+          if (els.valKomisiNew) {
+            els.valKomisiNew.textContent = formatIDR(calc.komisiNew, 2);
+          }
+
+          if (els.detailROFormula) {
+            els.detailROFormula.textContent = '1,50% \u00d7 ' + formatIDR(s.penjualanRO, 2);
+          }
+          if (els.valKomisiRO) {
+            els.valKomisiRO.textContent = formatIDR(calc.komisiRO, 2);
+          }
+
+          // Quality Bonus Breakdown
+          if (els.valPenaltiTunggak) {
+            els.valPenaltiTunggak.textContent = formatIDR(calc.penaltiTunggak, 2);
+          }
+          if (els.valSelisihMentah) {
+            els.valSelisihMentah.textContent = formatIDR(calc.selisihMentah, 2);
+            els.valSelisihMentah.className =
+              calc.selisihMentah < 0 ? 'font-semibold text-rose-700' : 'font-semibold text-slate-800';
+          }
+          if (els.noteSelisihMentah) {
+            els.noteSelisihMentah.textContent =
+              calc.selisihMentah < 0 ? '(minus, dikunci ke Rp 0,00)' : '';
+          }
+          if (els.valDasarBersih) {
+            els.valDasarBersih.textContent = formatIDR(calc.dasarBersih, 2);
+          }
+          if (els.valRasioTenor) {
+            els.valRasioTenor.textContent = tenorDec + ' (' + tenorPct + ')';
+          }
+          if (els.valFaktorBungaPengali) {
+            els.valFaktorBungaPengali.textContent = bungaFmt + ' \u00d7 0,50 (50,00%)';
+          }
+          if (els.valBonusMentah) {
+            els.valBonusMentah.textContent = formatIDR(calc.bonusMentah, 2);
+          }
+          if (els.valBonusDibayar) {
+            els.valBonusDibayar.textContent = formatIDR(calc.bonusKualitasDibayar, 2);
+          }
+
+          if (els.badgeStatusBonusKualitas) {
+            if (calc.isBonusCair) {
+              els.badgeStatusBonusKualitas.textContent = 'CAIR (\u2265 Rp 100.000,00)';
+              els.badgeStatusBonusKualitas.className =
+                'inline-flex items-center rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800';
+            } else {
+              els.badgeStatusBonusKualitas.textContent = 'TIDAK CAIR (< Rp 100.000,00)';
+              els.badgeStatusBonusKualitas.className =
+                'inline-flex items-center rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800';
+            }
+          }
+
+          if (els.noteBatasMinimal) {
+            if (calc.isBonusCair) {
+              els.noteBatasMinimal.textContent =
+                'Hasil rumus mentah ' +
+                formatIDR(calc.bonusMentah, 2) +
+                ' memenuhi batas minimal pencairan Rp 100.000,00.';
+            } else {
+              els.noteBatasMinimal.textContent =
+                'Hasil rumus mentah ' +
+                formatIDR(calc.bonusMentah, 2) +
+                ' di bawah Rp 100.000,00 (kurang ' +
+                formatIDR(calc.selisihKeBatas100rb, 2) +
+                ' ke batas minimal) sehingga dibayarkan Rp 0,00.';
+            }
+          }
+
+          // Print fields
+          if (els.printTimestamp) {
+            var now = new Date();
+            els.printTimestamp.textContent = 'Dicetak: ' + now.toLocaleString('id-ID');
+          }
+          if (els.printNotes) {
+            els.printNotes.textContent = s.catatan && s.catatan.trim() !== '' ? s.catatan.trim() : '-';
+          }
+        }
+
+        function handleInputChange() {
+          currentState = readStateFromInputs();
+          saveStateToStorage(currentState);
+          renderUI();
+        }
+
+        function applyPreset(presetKey) {
+          var preset = PRESETS[presetKey];
+          if (!preset) return;
+          currentState = sanitizeState(preset);
+          syncInputsFromState(currentState);
+          saveStateToStorage(currentState);
+          renderUI();
+
+          var labels = {
+            target_40_tercapai: 'Skenario "Target 40+ Tercapai" diterapkan.',
+            bawah_target_40: 'Skenario "Di Bawah Target 40" diterapkan.',
+            tunggakan_menggerus: 'Skenario "Tunggakan Menggerus Bonus" diterapkan.',
+            bonus_cair_100rb: 'Skenario "Bonus Cair >= 100rb" diterapkan.',
+            reset: 'Semua input telah direset ke 0,00.',
+          };
+          showBanner(labels[presetKey] || 'Skenario diterapkan.', presetKey === 'reset' ? 'info' : 'success');
+        }
+
+        function handleCopySummary() {
+          var calc = computeCalculations(currentState);
+          var summary = buildSummaryText(calc);
+          copyTextToClipboard(
+            summary,
+            function () {
+              showBanner('Ringkasan simulasi insentif berhasil disalin ke clipboard.', 'success');
+            },
+            function () {
+              showBanner('Gagal menyalin otomatis. Silakan gunakan tombol Cetak atau pilih teks secara manual.', 'warning');
+            }
+          );
+        }
+
+        function openCodeModal() {
+          if (!els.codeModal || !els.sourceCodeDisplay) return;
+          var docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+          els.sourceCodeDisplay.textContent = docHtml;
+          if (els.copySourceLabel) {
+            els.copySourceLabel.textContent = 'Salin Kode HTML';
+          }
+          els.codeModal.classList.remove('hidden');
+          els.codeModal.classList.add('flex');
+        }
+
+        function closeCodeModal() {
+          if (!els.codeModal) return;
+          els.codeModal.classList.add('hidden');
+          els.codeModal.classList.remove('flex');
+        }
+
+        // Bind input listeners
+        var numericInputs = [
+          els.inputHariHadir,
+          els.inputApplyLimit,
+          els.inputApproveLimit,
+          els.inputPenjualanNew,
+          els.inputPenjualanRO,
+          els.inputPembayaranLancar,
+          els.inputPembayaranTunggak,
+          els.inputSukuBungaBulan,
+          els.inputRataCicilan12Bln,
+        ];
+
+        for (var i = 0; i < numericInputs.length; i++) {
+          var inp = numericInputs[i];
+          if (inp) {
+            inp.addEventListener('input', handleInputChange);
+            inp.addEventListener('change', handleInputChange);
+          }
+        }
+
+        if (els.inputCatatan) {
+          els.inputCatatan.addEventListener('input', handleInputChange);
+          els.inputCatatan.addEventListener('change', handleInputChange);
+        }
+
+        // Bind preset buttons
+        var presetButtons = document.querySelectorAll('[data-preset]');
+        for (var j = 0; j < presetButtons.length; j++) {
+          (function (btn) {
+            btn.addEventListener('click', function () {
+              var key = btn.getAttribute('data-preset');
+              applyPreset(key);
+            });
+          })(presetButtons[j]);
+        }
+
+        // Bind summary & print buttons
+        if (els.btnCopySummaryTop) {
+          els.btnCopySummaryTop.addEventListener('click', handleCopySummary);
+        }
+        if (els.btnCopySummaryBottom) {
+          els.btnCopySummaryBottom.addEventListener('click', handleCopySummary);
+        }
+        if (els.btnPrintPage) {
+          els.btnPrintPage.addEventListener('click', function () {
+            renderUI();
+            window.print();
+          });
+        }
+
+        // Bind source code modal events
+        if (els.btnOpenCodeModal) {
+          els.btnOpenCodeModal.addEventListener('click', openCodeModal);
+        }
+        if (els.btnCloseCodeModal) {
+          els.btnCloseCodeModal.addEventListener('click', closeCodeModal);
+        }
+        if (els.codeModal) {
+          els.codeModal.addEventListener('click', function (evt) {
+            if (evt.target === els.codeModal) {
+              closeCodeModal();
+            }
+          });
+        }
+        if (els.btnCopySourceCode) {
+          els.btnCopySourceCode.addEventListener('click', function () {
+            var codeText = els.sourceCodeDisplay ? els.sourceCodeDisplay.textContent : '';
+            if (!codeText) return;
+            copyTextToClipboard(
+              codeText,
+              function () {
+                if (els.copySourceLabel) {
+                  els.copySourceLabel.textContent = 'Tersalin!';
+                }
+                showBanner('Kode lengkap index.html berhasil disalin ke clipboard.', 'success');
+              },
+              function () {
+                showBanner('Gagal menyalin kode HTML secara otomatis.', 'warning');
+              }
+            );
+          });
+        }
+
+        document.addEventListener('keydown', function (evt) {
+          if (evt.key === 'Escape' && els.codeModal && !els.codeModal.classList.contains('hidden')) {
+            closeCodeModal();
+          }
+        });
+
+        // Initial hydration & render
+        syncInputsFromState(currentState);
+        renderUI();
+      });
+    })();
+  </script>
+</body>
+</html>
